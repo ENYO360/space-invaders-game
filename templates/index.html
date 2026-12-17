@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Space Invaders</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="wrap">
+    <h1>SPACE INVADERS</h1>
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Lives <b id="lives">3</b></span>
+      <span>Level <b id="level">1</b></span>
+      <span>Best <b id="best">0</b></span>
+    </div>
+
+    <div class="stage">
+      <canvas id="game" width="480" height="600" aria-label="Space Invaders game"></canvas>
+      <div id="overlay" class="overlay">
+        <h2 id="title">Ready?</h2>
+        <p id="msg">Defend Earth. Don't let the aliens touch your ship.</p>
+        <div id="save" hidden>
+          <input id="name" maxlength="12" placeholder="Your name" autocomplete="off">
+          <button id="saveBtn" type="button">Save score</button>
+        </div>
+        <button id="startBtn" type="button" class="primary">Start</button>
+        <h3>Top pilots</h3>
+        <ol id="board"></ol>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="btnLeft" type="button" aria-label="Move left">◀</button>
+      <button id="btnFire" type="button" class="fire">FIRE</button>
+      <button id="btnRight" type="button" aria-label="Move right">▶</button>
+    </div>
+    <p class="help">← → or A / D to move · Space to fire · Enter to start</p>
+  </main>
+  <script src="{{ url_for('static', filename='game.js') }}"></script>
+</body>
+</html>

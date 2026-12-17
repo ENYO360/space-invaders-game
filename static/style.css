@@ -1,0 +1,32 @@
+:root { --bg:#05060f; --fg:#e8f0ff; --green:#4ade80; --accent:#22d3ee; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0; min-height: 100vh; background: var(--bg); color: var(--fg);
+  font-family: "Courier New", monospace; display: grid; place-items: center;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.wrap { width: 100%; max-width: 480px; padding: 12px; text-align: center; }
+h1 { margin: 4px 0 8px; letter-spacing: 6px; color: var(--green); font-size: 1.5rem; }
+.hud { display: flex; justify-content: space-between; font-size: .9rem; margin-bottom: 8px; }
+.hud b { color: var(--accent); }
+.stage { position: relative; border: 2px solid #1e293b; border-radius: 8px; overflow: hidden; background: #000; }
+canvas { display: block; width: 100%; height: auto; }
+.overlay {
+  position: absolute; inset: 0; background: rgba(0,0,0,.82); display: flex;
+  flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px;
+}
+.overlay h2 { margin: 0; color: var(--green); font-size: 2rem; }
+.overlay h3 { margin: 10px 0 0; font-size: .9rem; color: var(--accent); }
+.overlay p { margin: 0 0 6px; }
+ol { margin: 0; padding-left: 1.4rem; text-align: left; font-size: .85rem; min-width: 160px; }
+button, input {
+  font: inherit; border-radius: 6px; border: 1px solid #334155; background: #0f172a; color: var(--fg); padding: 10px 14px;
+}
+button { cursor: pointer; }
+button.primary { background: var(--green); color: #052e16; border: none; font-weight: bold; }
+.controls { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 10px; margin-top: 10px; }
+.controls button { padding: 16px 0; font-size: 1.1rem; touch-action: none; }
+.controls .fire { background: #7f1d1d; border-color: #b91c1c; }
+.help { font-size: .75rem; opacity: .6; }
+@media (hover: hover) and (pointer: fine) { .controls { display: none; } }
